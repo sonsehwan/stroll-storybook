@@ -9,7 +9,7 @@ export const States: StoryObj = {
   name: '상태별 비교',
   render: () => (
     <Page title="Post" desc="커뮤니티 게시물 카드와 사진 칸.">
-      <Section title="게시물 카드" hint="Card · Post"><PostCard /></Section>
+      <Section title="게시물 카드" hint="Post Media / Course · Photo"><div style={{ ...row, alignItems: 'flex-start' }}><PostCard /><PostCard photo /></div></Section>
       <Section title="사진 칸" hint="썸네일 / 추가"><div style={row}><PhotoThumb /><PhotoAdd count={0} /></div></Section>
       <Specs items={[
         ['게시물', '너비 328.dp, 미디어 높이 246.dp, 모서리 12.dp'],

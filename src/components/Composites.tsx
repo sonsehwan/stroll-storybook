@@ -107,14 +107,18 @@ export const PhotoAdd = ({ count }: { count: number }) => (
   <button type="button" className="photo photo-add" aria-label="사진 추가"><Icon name="camera" />{count}/5</button>
 );
 
-export const PostCard = () => (
+export const PostCard = ({ photo }: { photo?: boolean }) => (
   <article className="post">
     <header><i /><strong>산책하는 고양이</strong><small>12월 3일</small><Icon name="more-vertical" /></header>
-    <div className="post-media">
-      <MapThumb large />
-      <span style={{ left: '30%', top: '30%' }}><Marker kind="shop" /></span>
-      <span style={{ left: '66%', top: '52%' }}><Marker kind="museum" /></span>
-    </div>
+    {photo ? (
+      <div className="post-media post-photo"><Icon name="image" size={48} /></div>
+    ) : (
+      <div className="post-media">
+        <MapThumb large />
+        <span style={{ left: '30%', top: '30%' }}><Marker kind="shop" /></span>
+        <span style={{ left: '66%', top: '52%' }}><Marker kind="museum" /></span>
+      </div>
+    )}
     <div className="page-dots"><i className="on" /><i /><i /><i /></div>
     <div className="post-actions">
       <span><Icon name="heart" />31</span><span><Icon name="bookmark" />24</span><span><Icon name="footprints" />18</span>
