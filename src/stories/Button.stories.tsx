@@ -11,8 +11,8 @@ const kinds = [
 ] as const;
 
 const specs = [
-  ['높이', '56.dp (산책 중 64.dp)'],
-  ['모서리', 'RoundedCornerShape(16.dp) (산책 중 CircleShape)'],
+  ['높이', '56.dp / 64.dp (창·패널, 산책 중)'],
+  ['모서리', 'RoundedCornerShape(16.dp). 지도 위에 떠 있으면 CircleShape'],
   ['글자', '16.sp / Bold (산책 중 18.sp)'],
   ['색', 'primary #047857, 눌림 #065f46, danger #dc2626, 눌림 #991b1b'],
   ['비활성', 'alpha 0.4f'],
@@ -37,6 +37,12 @@ export const States: StoryObj = {
           </div>
         </Section>
       ))}
+      <Section title="크기" hint="large (창·패널 안)">
+        <div style={{ ...grid('15rem'), alignItems: 'end' }}>
+          <Button>56</Button>
+          <Button large>64</Button>
+        </div>
+      </Section>
       <Section title="Compose로 옮길 값" hint="1px = 1dp">
         <div>
           {specs.map(([k, v]) => (

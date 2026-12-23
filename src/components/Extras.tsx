@@ -107,8 +107,8 @@ export const ArrivalPanel = () => (
     <span><Icon name="flag" size={28} /></span>
     <h3>도착했어요</h3>
     <p>34:12 · 2.3km 걸었어요</p>
-    <Button walk>산책 끝내기</Button>
-    <Button walk variant="secondary">더 걷기</Button>
+    <Button large>산책 끝내기</Button>
+    <Button large variant="secondary">더 걷기</Button>
   </div>
 );
 export const ConditionSummary = () => (
@@ -169,7 +169,7 @@ export const InputDialog = () => (
     <h3>닉네임 바꾸기</h3>
     <input className="input" defaultValue="산책하는 고양이" aria-label="닉네임" />
     <small>7/12자 · 한글, 영문, 숫자</small>
-    <div><Button variant="secondary">취소</Button><Button>저장</Button></div>
+    <div><Button large variant="secondary">취소</Button><Button large>저장</Button></div>
   </div>
 );
 

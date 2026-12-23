@@ -36,8 +36,8 @@ export const Dialog = ({ title, body, confirm, danger }: { title: string; body: 
     <h3>{title}</h3>
     <p>{body}</p>
     <div>
-      <Button variant="secondary">취소</Button>
-      <Button variant={danger ? 'danger' : 'primary'}>{confirm}</Button>
+      <Button large variant="secondary">취소</Button>
+      <Button large variant={danger ? 'danger' : 'primary'}>{confirm}</Button>
     </div>
   </div>
 );

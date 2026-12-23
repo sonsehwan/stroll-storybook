@@ -7,6 +7,7 @@
 .btn-danger { background: var(--color-danger); color: var(--color-on-danger); }
 .btn-danger:active, .btn-danger.is-pressed { background: var(--color-danger-active); }
 .btn-walk { gap: var(--space-3); height: var(--walk-action-height); padding: 0 var(--space-8); border-radius: var(--radius-full); box-shadow: var(--shadow-map-overlay); font: var(--text-subheading); }
+.btn-large { height: var(--walk-action-height); }
 .btn:disabled { opacity: .4; cursor: default; }
 .btn:disabled:active { pointer-events: none; }
 

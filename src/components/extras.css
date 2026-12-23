@@ -59,7 +59,6 @@
 .panel-arrival > span, .state-icon { width: 56px; height: 56px; }
 .panel-arrival h3 { margin: 0; font: var(--text-title); }
 .panel-arrival p { color: var(--color-text-secondary); font: var(--text-body); }
-.panel-arrival .btn-walk { border-radius: var(--radius-button); box-shadow: none; }
 .legend { display: inline-flex; align-items: center; gap: 4px; font: var(--text-small); color: var(--color-text-secondary); }
 .legend i { width: 12px; height: 12px; border-radius: 3px; background: var(--color-primary); }
 .new-roads { display: flex; flex-direction: column; gap: 10px; padding: 14px var(--space-4); border-radius: 16px; background: var(--color-surface-muted); }
