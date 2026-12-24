@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from '../components/Button';
-import { Page, Section, card, code, grid, value } from './Layout';
+import { DisabledButton } from '../components/Extras';
+import { Page, Section, card, code, grid, one, value } from './Layout';
 
 const kinds = [
   ['주요', 'primary', false],
@@ -20,6 +21,14 @@ const specs = [
 
 const meta: Meta = { title: 'Primitives/Button' };
 export default meta;
+
+export const Default: StoryObj = one(<Button>코스 만들기</Button>);
+export const Secondary: StoryObj = { name: '보조', ...one(<Button variant="secondary">공유</Button>) };
+export const Danger: StoryObj = { name: '위험', ...one(<Button large variant="danger">탈퇴하기</Button>) };
+export const Walk: StoryObj = { name: '산책 중 · 주요', ...one(<Button walk>지금 돌아가기</Button>) };
+export const WalkSecondary: StoryObj = { name: '산책 중 · 보조', ...one(<Button walk variant="secondary">코스 계속 걷기</Button>) };
+export const Large: StoryObj = { name: '크게 (64)', ...one(<Button large>저장</Button>) };
+export const Disabled: StoryObj = { name: '비활성', ...one(<DisabledButton>리뷰 쓰기</DisabledButton>) };
 
 export const States: StoryObj = {
   name: '상태별 비교',

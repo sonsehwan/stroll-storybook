@@ -28,7 +28,24 @@ export const Page = ({ title, desc, children }: { title: string; desc: string; c
 export const row: CSSProperties = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 16 };
 export const phone: CSSProperties = { display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 360 };
 
-export const Specs = ({ items }: { items: [string, string][] }) => (
+const frame: CSSProperties = { ...phone, width: 360 };
+/** 알약·아이콘처럼 늘어나면 안 되는 조각 */
+export const inline = (node: ReactNode) => <div style={row}>{node}</div>;
+/** 상태 하나만 보여 주는 story */
+export const one = (node: ReactNode) => ({
+  render: () => <div style={{ padding: 32, fontFamily: 'var(--font-family)' }}><div style={frame}>{node}</div></div>,
+});
+/** 상태별 비교 story */
+export const compare = (title: string, desc: string, items: [string, ReactNode][], specs?: [string, string][]) => ({
+  render: () => (
+    <Page title={title} desc={desc}>
+      {items.map(([label, node]) => <Section key={label} title={label} hint=""><div style={frame}>{node}</div></Section>)}
+      {specs && <Specs items={specs} />}
+    </Page>
+  ),
+});
+
+export const Specs =({ items }: { items: [string, string][] }) => (
   <Section title="Compose로 옮길 값" hint="1px = 1dp">
     <div>
       {items.map(([k, v]) => (

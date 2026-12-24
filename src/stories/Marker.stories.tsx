@@ -1,33 +1,28 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { LocationMarker, MapButton, Marker, Pin, PlaceIcon, places, type PlaceKind } from '../components/Primitives';
-import { Page, Section, Specs, row } from './Layout';
+import { LocationMarker, Marker, Pin, places, type PlaceKind } from '../components/Primitives';
+import { compare, inline, one } from './Layout';
 
 const kinds = Object.keys(places) as PlaceKind[];
+const [small, large, selected] = (['small', 'large', 'selected'] as const).map((size) =>
+  inline(kinds.map((k) => <Marker key={k} kind={k} size={size} />)),
+);
+const pins = inline(<><Pin kind="photo" /><Pin kind="memo" /></>);
+const location = inline(<LocationMarker />);
 
-const meta: Meta = { title: 'Primitives/Map' };
+const meta: Meta = { title: 'Primitives/Marker' };
 export default meta;
 
+export const Default: StoryObj = one(large);
+export const Small: StoryObj = { name: '작게', ...one(small) };
+export const Selected: StoryObj = { name: '선택', ...one(selected) };
+export const Pins: StoryObj = { name: '핀', ...one(pins) };
+export const Location: StoryObj = { name: '내 위치', ...one(location) };
 export const States: StoryObj = {
   name: '상태별 비교',
-  render: () => (
-    <Page title="Map" desc="지도 위 마커, 핀, 지도 버튼, 장소 아이콘. 마커는 색과 아이콘을 함께 써서 구분한다.">
-      {(['small', 'large', 'selected'] as const).map((size) => (
-        <Section key={size} title={`마커 · ${size}`} hint="cafe / food / museum / shop">
-          <div style={row}>{kinds.map((k) => <Marker key={k} kind={k} size={size} />)}</div>
-        </Section>
-      ))}
-      <Section title="핀 · 내 위치" hint="photo / memo / location"><div style={row}><Pin kind="photo" /><Pin kind="memo" /><LocationMarker /></div></Section>
-      <Section title="지도 버튼" hint="기본 48 / 산책 중 64"><div style={row}><MapButton label="내 위치" /><MapButton walk label="내 위치" /></div></Section>
-      <Section title="장소 아이콘" hint="목록 행, 빈 화면">
-        <div style={row}>{[...kinds, 'brand' as const, 'warning' as const].map((k) => <PlaceIcon key={k} kind={k} />)}</div>
-      </Section>
-      <Specs items={[
-        ['마커', '24 / 32 / 44.dp, 아이콘 14 / 18 / 24.dp, 흰 테두리 2.dp'],
-        ['색', 'cafe #92400e, food #ea580c, museum #7c3aed, shop #db2777'],
-        ['핀', '28.dp, 테두리 2.dp #2563eb'],
-        ['내 위치', '바깥 40.dp(12%), 원 28.dp + 흰 테두리 3.dp'],
-        ['지도 버튼', '48.dp / 64.dp CircleShape, 그림자'],
-      ]} />
-    </Page>
-  ),
+  ...compare('Marker', '지도 위 마커. 색과 아이콘을 함께 써서 구분한다.', [['작게', small], ['기본', large], ['선택', selected], ['핀', pins], ['내 위치', location]], [
+    ['마커', '24 / 32 / 44.dp, 아이콘 14 / 18 / 24.dp, 흰 테두리 2.dp'],
+    ['색', 'cafe #92400e, food #ea580c, museum #7c3aed, shop #db2777'],
+    ['핀', '28.dp, 테두리 2.dp #2563eb'],
+    ['내 위치', '바깥 40.dp(12%), 원 28.dp + 흰 테두리 3.dp'],
+  ]),
 };
