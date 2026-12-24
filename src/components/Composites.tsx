@@ -68,9 +68,9 @@ export const ListRow = ({ lead, title, meta }: { lead: ReactNode; title: string;
   </button>
 );
 
-export const CourseCard = ({ name, newRate, meta, selected }: { name: string; newRate: string; meta: string; selected?: boolean }) => (
+export const CourseCard = ({ name, newRate, meta, selected, warn }: { name: string; newRate: string; meta: string; selected?: boolean; warn?: boolean }) => (
   <button type="button" className="course-card" aria-pressed={!!selected}>
-    <span className="course-head"><strong>{name}</strong><em>{newRate}</em></span>
+    <span className="course-head"><strong>{name}</strong><em className={warn ? 'warn' : undefined}>{newRate}</em></span>
     <span>{meta}</span>
     <span className="dots">
       {['cafe', 'shop', 'shop', 'museum'].map((k, i) => <i key={i} style={{ background: `var(--color-marker-${k})` }} />)}

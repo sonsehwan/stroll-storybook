@@ -25,7 +25,7 @@ export const States: StoryObj = {
         </div>
       </Section>
       <Section title="입력 창" hint="Dialog"><InputDialog /></Section>
-      <Section title="스낵바 · 밀어서 지우기" hint="Snackbar / Swipe Row (옆으로 밀기)"><div style={phone}><Snackbar /><SwipeRow /></div></Section>
+      <Section title="스낵바 · 밀어서 지우기" hint="Snackbar / Swipe Row (옆으로 밀기)"><div style={phone}><Snackbar /><Snackbar undo={false}>프로필 사진을 바꿨어요</Snackbar><SwipeRow /></div></Section>
       <Section title="하단 시트" hint="손잡이 + 본문">
         <div style={phone}><Sheet title="얼마나 걸을까요?"><Button>코스 만들기</Button></Sheet></div>
       </Section>

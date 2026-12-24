@@ -10,7 +10,7 @@ export const States: StoryObj = {
   render: () => (
     <Page title="Review" desc="리뷰 네 가지 모양.">
       {([1, 2, 3, 4] as const).map((k) => (
-        <Section key={k} title={`Review ${k}`} hint={['사진 3장', '장소별 · 사진', '옆 사진', '장소별 · 글'][k - 1]}>
+        <Section key={k} title={`Review ${k}`} hint={['장소 상세 (6-x)', '내 리뷰 · 사진 (10-15)', '장소 상세 · 옆 사진 (6-1)', '내 리뷰 · 글 (10-15)'][k - 1]}>
           <div style={phone}><Review kind={k} /></div>
         </Section>
       ))}

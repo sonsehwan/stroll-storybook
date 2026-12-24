@@ -20,8 +20,8 @@ export const Input = ({ invalid, ...rest }: InputHTMLAttributes<HTMLInputElement
   <input className="input" aria-invalid={invalid} {...rest} />
 );
 
-export const MapButton = ({ icon = 'locate', walk, label }: { icon?: IconName; walk?: boolean; label: string }) => (
-  <button type="button" aria-label={label} className={`map-btn${walk ? ' map-btn-walk' : ''}`}>
+export const MapButton = ({ icon = 'locate', walk, on, label }: { icon?: IconName; walk?: boolean; on?: boolean; label: string }) => (
+  <button type="button" aria-label={label} aria-pressed={on} className={`map-btn${walk ? ' map-btn-walk' : ''}`}>
     <Icon name={icon} size={walk ? 28 : 24} />
   </button>
 );
