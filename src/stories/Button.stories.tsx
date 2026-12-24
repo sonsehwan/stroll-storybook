@@ -47,7 +47,7 @@ export const States: StoryObj = {
         </Section>
       ))}
       <Section title="크기" hint="large (창·패널 안)">
-        <div style={{ ...grid('15rem'), alignItems: 'end' }}>
+        <div style={{ ...grid('15rem'), gridTemplateColumns: 'repeat(2, 15rem)', justifyContent: 'center', alignItems: 'end' }}>
           <Button>56</Button>
           <Button large>64</Button>
         </div>
