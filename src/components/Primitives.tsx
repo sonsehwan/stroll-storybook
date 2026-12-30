@@ -2,8 +2,6 @@ import type { InputHTMLAttributes, ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 import './components.css';
 
-export const NewBadge = () => <span className="badge-new">N</span>;
-
 export const Tag = ({ tone = 'brand', children }: { tone?: 'brand' | 'neutral'; children: ReactNode }) => (
   <span className={`tag tag-${tone}`}>{children}</span>
 );

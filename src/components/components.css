@@ -15,7 +15,6 @@
 .chip[aria-pressed='true'] { background: var(--color-primary); color: var(--color-on-primary); font-weight: var(--font-bold); }
 .chip::after { content: ''; position: absolute; inset: -4px 0; } /* 누르는 영역 48dp */
 
-.badge-new { display: inline-grid; place-items: center; width: 20px; height: 20px; box-sizing: border-box; border: 2px solid var(--color-surface); border-radius: var(--radius-full); background: var(--color-marker-new); color: var(--color-surface); font: var(--text-small); font-weight: var(--font-bold); }
 .tag { display: inline-block; padding: 4px var(--space-2); border-radius: var(--radius-chip); font: var(--text-caption-strong); }
 .tag-brand { background: var(--color-primary-subtle); color: var(--color-primary); }
 .tag-neutral { background: var(--color-surface-muted); color: var(--color-text-secondary); }

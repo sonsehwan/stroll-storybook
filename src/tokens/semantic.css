@@ -55,7 +55,6 @@
   --color-marker-food: var(--orange-600);
   --color-marker-museum: var(--violet-600);
   --color-marker-shop: var(--pink-600);
-  --color-marker-new: var(--brand-700);
 
   /* Typography — weight size/line-height family */
   --text-display: var(--font-bold) 40px/48px var(--font-family); /* 숫자는 tabular-nums와 함께 */

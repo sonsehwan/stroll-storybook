@@ -63,7 +63,7 @@ const neutrals: Group[] = [
   { title: 'Text', hint: '--color-text-*', names: ['text', 'text-secondary', 'text-muted', 'text-disabled', 'text-inverse', 'text-link'] },
   { title: 'Border', hint: '--color-border-* / focus-ring', names: ['border', 'border-subtle', 'border-focus', 'border-error', 'focus-ring'] },
   { title: 'Input', hint: '--color-input-*', names: ['input-bg', 'input-bg-disabled', 'input-placeholder', 'input-label'] },
-  { title: 'Map — 지도 선 / 장소 마커', hint: '--color-map-* / marker-*', names: ['map-course', 'map-course-casing', 'map-walked', 'marker-cafe', 'marker-food', 'marker-museum', 'marker-shop', 'marker-new'] },
+  { title: 'Map — 지도 선 / 장소 마커', hint: '--color-map-* / marker-*', names: ['map-course', 'map-course-casing', 'map-walked', 'marker-cafe', 'marker-food', 'marker-museum', 'marker-shop'] },
 ];
 
 const Groups = ({ groups }: { groups: Group[] }) => (
